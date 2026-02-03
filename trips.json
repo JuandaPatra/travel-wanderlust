@@ -30,7 +30,7 @@
   },
   {
     "id": "8e35c217-e26f-4c64-9568-a7f01e8d1e42",
-    "destination": "Japan",
+    "destination": "Tokyo-Kamakura",
     "startDate": "2026-10-01",
     "endDate": "2026-10-07",
     "timezone": "UTC",
@@ -39,12 +39,20 @@
         "date": "2026-10-01",
         "activities": [
           {
+            "id": "b1d62396-0034-4a4d-8bec-5343b06485be",
+            "title": "Lunch ",
+            "time": "15:05",
+            "location": "Shibuya",
+            "notes": "Ramen",
+            "order": 0
+          },
+          {
             "id": "2fac5901-db5f-4ce8-89c0-5e4aa7c5a38a",
-            "title": "Landing Japan",
+            "title": "Landing Haneda Airport",
             "time": "11:22",
             "location": "Haneda",
             "notes": "Takes bus to tokyo ",
-            "order": 999
+            "order": 1
           }
         ]
       },

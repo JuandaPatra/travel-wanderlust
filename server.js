@@ -93,7 +93,7 @@ app.post('/api/trips', (req, res) => {
 // Update trip (e.g. adding activities, reordering)
 app.put('/api/trips/:id', (req, res) => {
     const { id } = req.params;
-    const updatedData = req.body;
+    const { destination, startDate, endDate, days: newDays, timezone } = req.body;
     
     const trips = readData();
     const index = trips.findIndex(t => t.id === id);
@@ -102,11 +102,57 @@ app.put('/api/trips/:id', (req, res) => {
         return res.status(404).json({ error: 'Trip not found' });
     }
 
-    // Merge/Overwrite
-    trips[index] = { ...trips[index], ...updatedData };
+    let trip = trips[index];
+    const oldDays = trip.days;
+
+    // Handle Metadata Update (and potential date regeneration)
+    if (startDate && endDate && (startDate !== trip.startDate || endDate !== trip.endDate)) {
+        const start = new Date(startDate);
+        const end = new Date(endDate);
+        const generatedDays = [];
+
+        for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+            const dateStr = d.toISOString().split('T')[0];
+            
+            // Try to rescue activities from old days
+            const existingDay = oldDays.find(oldDay => oldDay.date === dateStr);
+            console.log(`Date: ${dateStr}, Existing: ${!!existingDay}`);
+            
+            generatedDays.push({
+                date: dateStr,
+                activities: existingDay ? existingDay.activities : []
+            });
+        }
+        trip.days = generatedDays;
+        trip.startDate = startDate;
+        trip.endDate = endDate;
+    }
+
+    if (destination) trip.destination = destination;
+    if (timezone) trip.timezone = timezone;
+    // If explicit days provided (drag and drop reorder), use them (unless we just regenerated)
+    if (newDays && (!startDate || (startDate === trip.startDate && endDate === trip.endDate))) {
+        trip.days = newDays;
+    }
+
+    trips[index] = trip;
     writeData(trips);
 
-    res.json(trips[index]);
+    res.json(trip);
+});
+
+// Delete Trip
+app.delete('/api/trips/:id', (req, res) => {
+    const { id } = req.params;
+    let trips = readData();
+    const newTrips = trips.filter(t => t.id !== id);
+    
+    if (trips.length === newTrips.length) {
+        return res.status(404).json({ error: 'Trip not found' });
+    }
+
+    writeData(newTrips);
+    res.status(204).send();
 });
 
 app.listen(PORT, () => {
