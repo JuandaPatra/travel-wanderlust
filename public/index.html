@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust - Trip Planner</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Libraries CSS -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Landing View: Create Trip -->
+        <section id="landing-view" class="view active">
+            <div class="glass-card hero-card">
+                <h1>Plan Your Next Adventure</h1>
+                <p>Curate your perfect itinerary with ease.</p>
+                
+                <form id="create-trip-form">
+                    <div class="form-group">
+                        <label for="destination"><i class="fa-solid fa-location-dot"></i> Destination</label>
+                        <input type="text" id="destination" placeholder="Paris, Tokyo, New York..." required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startDate"><i class="fa-regular fa-calendar"></i> Start Date</label>
+                            <input type="text" id="startDate" required autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label for="endDate"><i class="fa-regular fa-calendar-check"></i> End Date</label>
+                            <input type="text" id="endDate" required autocomplete="off">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Start Planning <i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+
+                <div class="recent-trips">
+                    <h3>Your Recent Trips</h3>
+                    <div id="trips-list" class="trips-grid">
+                        <!-- Trips injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Libraries JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+    
+    <!-- Logic -->
+    <script src="theme.js"></script>
+    <script src="home.js"></script>
+</body>
+</html>

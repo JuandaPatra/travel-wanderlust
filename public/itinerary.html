@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust - Trip Itinerary</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Libraries CSS -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Itinerary View -->
+        <section id="itinerary-view" class="view active">
+            <header class="trip-header">
+                <a href="index.html" id="back-btn" class="btn-icon"><i class="fa-solid fa-house"></i></a>
+                <div class="trip-info">
+                    <h2 id="trip-destination">Loading...</h2>
+                    <span id="trip-dates">...</span>
+                </div>
+                <button id="export-pdf-btn" class="btn-secondary"><i class="fa-solid fa-file-pdf"></i> Export PDF</button>
+            </header>
+
+            <div class="timeline-container">
+                <div id="itinerary-days" class="days-container">
+                    <!-- Days injected here -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modals -->
+    <div id="activity-modal" class="modal">
+        <div class="modal-content glass-card">
+            <span class="close-modal">&times;</span>
+            <h3>Add Activity</h3>
+            <form id="add-activity-form">
+                <input type="hidden" id="modal-day-date">
+                <div class="form-group">
+                    <input type="text" id="act-title" placeholder="Activity Title (e.g., Dinner)" required>
+                </div>
+                <div class="form-group">
+                    <input type="time" id="act-time" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="act-location" placeholder="Location">
+                </div>
+                <div class="form-group">
+                    <textarea id="act-notes" placeholder="Notes..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Add Activity</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Libraries JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <!-- Logic -->
+    <script src="theme.js"></script>
+    <script src="trip.js"></script>
+</body>
+</html>
